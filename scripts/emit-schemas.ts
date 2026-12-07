@@ -1,0 +1,23 @@
+import { writeFile } from 'node:fs/promises'
+import { join } from 'node:path'
+import { cookbookSchema, itemSchema, redirectsSchema } from '../src/schemas/index.js'
+
+type NamedSchema = { name: string; schema: object }
+
+const schemasDir = join(import.meta.dirname, '..', 'schemas')
+
+const collectSchemas = (): NamedSchema[] => [
+  { name: 'cookbook', schema: cookbookSchema },
+  { name: 'item', schema: itemSchema },
+  { name: 'redirects', schema: redirectsSchema }
+]
+
+const serialize = ({ name, schema }: NamedSchema) => ({
+  path: join(schemasDir, `${name}.schema.json`),
+  text: `${JSON.stringify(schema, null, 2)}\n`
+})
+
+const writeAll = (files: { path: string; text: string }[]) =>
+  Promise.all(files.map(({ path, text }) => writeFile(path, text)))
+
+await writeAll(collectSchemas().map(serialize))
