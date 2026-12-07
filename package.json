@@ -1,0 +1,39 @@
+{
+  "name": "@cookbookgg/content-tools",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "bin": {
+    "content-tools": "dist/cli/index.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./schemas/*": "./schemas/*"
+  },
+  "scripts": {
+    "build": "tsc -p .",
+    "typecheck": "tsc -p tsconfig.scripts.json",
+    "emit-schemas": "tsx scripts/emit-schemas.ts",
+    "import-from-api": "tsx scripts/import-from-api.ts",
+    "slug-cleanup": "tsx scripts/slug-cleanup.ts",
+    "prepare": "tsc -p ."
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "json-schema-to-ts": "^3.1.1",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  },
+  "packageManager": "pnpm@10.33.0"
+}
