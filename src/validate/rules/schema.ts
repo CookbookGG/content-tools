@@ -15,5 +15,7 @@ export const schemaRule: Rule = (repo, v) => [
   ...repo.cookbooks.flatMap(({ path, value }) => checkAgainst(v.cookbook, path, value)),
   ...repo.pages.flatMap(({ meta }) => (meta ? checkAgainst(v.item, meta.path, meta.value) : [])),
   ...repo.folders.flatMap(({ meta }) => (meta ? checkAgainst(v.folder, meta.path, meta.value) : [])),
+  ...repo.posts.flatMap(({ meta }) => (meta ? checkAgainst(v.post, meta.path, meta.value) : [])),
+  ...(repo.authors ? checkAgainst(v.authors, repo.authors.path, repo.authors.value) : []),
   ...(repo.redirects ? checkAgainst(v.redirects, repo.redirects.path, repo.redirects.value) : [])
 ]

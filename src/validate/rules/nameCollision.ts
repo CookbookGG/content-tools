@@ -12,7 +12,16 @@ const reserved = ({ ref, path }: ParsedPage): ContentError[] =>
     ? [{ path, rule: 'reserved-name', message: '"cookbook" is reserved for cookbook.yaml and cannot be a root page' }]
     : []
 
+const reservedRootName = 'clips'
+
+const reservedClips = ({ ref }: ParsedFolder | ParsedPage, path: string): ContentError[] =>
+  ref.path.length === 1 && ref.path[0] === reservedRootName
+    ? [{ path, rule: 'reserved-name', message: '"clips" is reserved for the posts feed and cannot be a root folder or page' }]
+    : []
+
 export const nameCollisionRule: Rule = (repo) => [
   ...repo.folders.flatMap(collision(new Set(repo.pages.map(({ ref }) => nodeKey(ref))))),
-  ...repo.pages.flatMap(reserved)
+  ...repo.pages.flatMap(reserved),
+  ...repo.pages.flatMap((page) => reservedClips(page, page.path)),
+  ...repo.folders.flatMap((folder) => reservedClips(folder, nodeDir(folder.ref)))
 ]
