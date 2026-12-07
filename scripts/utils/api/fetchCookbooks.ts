@@ -10,6 +10,7 @@ type ApiCookbookRaw = Omit<ApiCookbook, 'guides'> & {
 const normalize = (raw: ApiCookbookRaw): ApiCookbook => ({
   name: raw.name,
   bannerUrl: raw.bannerUrl ?? null,
+  avatarUrl: raw.avatarUrl ?? null,
   guides: raw.guides.map((guide) => ({
     name: guide.name,
     cookbook: raw.name,

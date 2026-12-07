@@ -13,6 +13,7 @@ const alphabetical = (sections: readonly ApiSection[]): string[] =>
 export const toCookbookYaml = (api: ApiCookbook): CookbookMeta => ({
   title: titleFromSlug(api.name),
   ...(api.bannerUrl ? { banner: api.bannerUrl } : {}),
+  ...(api.avatarUrl ? { avatar: api.avatarUrl } : {}),
   guides: api.guides.map(({ name }) => ({ slug: name, title: titleFromSlug(name) }))
 })
 

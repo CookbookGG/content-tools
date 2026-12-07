@@ -11,6 +11,10 @@
       "type": "string",
       "format": "uri"
     },
+    "avatar": {
+      "type": "string",
+      "format": "uri"
+    },
     "description": {
       "type": "string",
       "maxLength": 300
