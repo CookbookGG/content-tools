@@ -1,0 +1,32 @@
+name: validate-content
+
+on:
+  workflow_call:
+    inputs:
+      content-path:
+        type: string
+        default: .
+      tools-ref:
+        type: string
+        default: v1
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: content
+      - uses: actions/checkout@v4
+        with:
+          repository: CookbookGG/content-tools
+          ref: ${{ inputs.tools-ref }}
+          path: tools
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: tools/package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: pnpm --dir tools install --frozen-lockfile
+      - run: node tools/dist/cli/index.js validate content/${{ inputs.content-path }}
