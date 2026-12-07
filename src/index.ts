@@ -1,2 +1,7 @@
 export * from './schemas/index.js'
 export type * from './types.js'
+export type * from './model.js'
+export { readContentFiles } from './fs/readContentFiles.js'
+export { parseRepo } from './parse/parseRepo.js'
+export { titleFromSlug, isValidSlug } from './utils/strings/index.js'
+export { parseSectionPath } from './utils/paths/index.js'
