@@ -9,6 +9,7 @@ export const cookbookSchema = {
     title: { type: 'string', minLength: 1 },
     banner: { type: 'string', format: 'uri' },
     avatar: { type: 'string', format: 'uri' },
+    hidden: { type: 'boolean' },
     description: { type: 'string', maxLength: 300 },
     guides: {
       type: 'array',
