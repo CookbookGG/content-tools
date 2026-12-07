@@ -1,4 +1,4 @@
-import type { CookbookMeta, FolderMeta, Redirects, SectionMeta } from './types.js'
+import type { Authors, CookbookMeta, FolderMeta, PostMeta, Redirects, SectionMeta } from './types.js'
 
 export type RawFile = { path: string; text: string }
 
@@ -11,6 +11,8 @@ export type FileKind =
   | { kind: 'page-md'; ref: NodeRef }
   | { kind: 'meta-yaml'; ref: NodeRef }
   | { kind: 'redirects' }
+  | { kind: 'post-md'; cookbook: string; slug: string; day: string }
+  | { kind: 'authors' }
   | { kind: 'unknown' }
 
 export type ParsedYaml = { path: string; value: unknown }
@@ -30,6 +32,15 @@ export type ParsedFolder = {
   meta?: ParsedYaml
 }
 
+export type ParsedPost = {
+  cookbook: string
+  slug: string
+  day: string
+  path: string
+  body: string
+  meta?: ParsedYaml
+}
+
 export type OrphanYaml = { path: string; ref: NodeRef }
 
 export type ParsedRepo = {
@@ -38,6 +49,8 @@ export type ParsedRepo = {
   cookbooks: ParsedCookbook[]
   folders: ParsedFolder[]
   pages: ParsedPage[]
+  posts: ParsedPost[]
+  authors?: ParsedYaml
   orphanYamls: OrphanYaml[]
   redirects?: ParsedYaml
   errors: ContentError[]
@@ -54,10 +67,20 @@ export type ValidPage = {
   meta: SectionMeta
 }
 
+export type ValidPost = {
+  cookbook: string
+  slug: string
+  path: string
+  body: string
+  meta: PostMeta
+}
+
 export type ValidRepo = {
   cookbooks: ValidCookbook[]
   folders: ValidFolder[]
   pages: ValidPage[]
+  posts: ValidPost[]
+  authors: Authors
   redirects: Redirects
 }
 

@@ -1,5 +1,5 @@
 import type { ContentError, ParsedRepo, ValidRepo, ValidationResult } from '../model.js'
-import type { Redirects } from '../types.js'
+import type { Authors, Redirects } from '../types.js'
 import { compileValidators } from './compileValidators.js'
 import { rules } from './rules/index.js'
 import type { Validators } from './types.js'
@@ -26,6 +26,14 @@ const toValidRepo = (repo: ParsedRepo): ValidRepo => ({
     body,
     meta: (meta?.value ?? {}) as ValidRepo['pages'][number]['meta']
   })),
+  posts: repo.posts.map(({ cookbook, slug, path, body, meta }) => ({
+    cookbook,
+    slug,
+    path,
+    body,
+    meta: (meta?.value ?? {}) as ValidRepo['posts'][number]['meta']
+  })),
+  authors: (repo.authors?.value ?? {}) as Authors,
   redirects: (repo.redirects?.value ?? []) as Redirects
 })
 

@@ -4,6 +4,7 @@ import { cookbookOfPath } from '../utils/paths/index.js'
 import { classifyAll, type ClassifiedFile } from './classifyAll.js'
 import { collectParseErrors } from './collectParseErrors.js'
 import { pairNodesWithMeta } from './pairNodesWithMeta.js'
+import { parsePosts } from './parsePosts.js'
 import { parseYamlFiles } from './parseYamlFiles.js'
 
 const cookbookEntries = (
@@ -19,14 +20,17 @@ export const parseRepo = (files: RawFile[]): ParsedRepo => {
   const classified = classifyAll(files)
   const { parsed, errors: yamlErrors } = parseYamlFiles(classified)
   const { pages, folders, orphanYamls } = pairNodesWithMeta(classified, parsed)
+  const { posts, errors: postErrors } = parsePosts(classified)
   return {
     cookbookSlugs: unique(files.flatMap(({ path }) => cookbookOfPath(path) ?? [])),
     yamlPaths: files.map(({ path }) => path).filter((path) => path.endsWith('.yaml')),
     cookbooks: cookbookEntries(classified, parsed),
     folders,
     pages,
+    posts,
+    authors: parsed.get('authors.yaml'),
     orphanYamls,
     redirects: parsed.get('redirects.yaml'),
-    errors: collectParseErrors(classified, yamlErrors)
+    errors: collectParseErrors(classified, [...yamlErrors, ...postErrors])
   }
 }
