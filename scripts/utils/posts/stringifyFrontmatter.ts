@@ -7,5 +7,5 @@ export const stringifyFrontmatter = (data: unknown): string => {
       node.flow = true
     }
   })
-  return doc.toString({ lineWidth: 0 })
+  return doc.toString({ lineWidth: 0, flowCollectionPadding: false })
 }
