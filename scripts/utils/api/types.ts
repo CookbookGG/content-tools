@@ -8,3 +8,19 @@ export type ApiCookbook = {
   avatarUrl: string | null
   guides: ApiGuide[]
 }
+
+export type ApiCookbookRef = { id: string; name: string }
+
+export type ApiUser = {
+  id: string
+  discordUsername?: string
+  socialLinks?: Record<string, string>
+}
+
+export type ApiPost = {
+  id: string
+  cookbook: string
+  user: ApiUser
+  body: string
+  tags: Array<{ name: string }>
+}

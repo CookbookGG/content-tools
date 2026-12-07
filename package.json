@@ -21,6 +21,7 @@
     "slug-cleanup": "tsx scripts/slug-cleanup.ts",
     "migrate-media": "tsx scripts/migrate-media-directives.ts",
     "media-parity": "tsx scripts/media-parity.ts",
+    "import-posts": "tsx scripts/import-posts.ts",
     "prepare": "tsc -p ."
   },
   "engines": {
