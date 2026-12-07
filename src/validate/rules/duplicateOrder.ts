@@ -1,23 +1,23 @@
-import type { ContentError, ParsedSection } from '../../model.js'
+import type { ContentError, NodeRef, ParsedFolder, ParsedPage } from '../../model.js'
 import { duplicatesBy } from '../../utils/arrays/index.js'
 import { isRecord } from '../../utils/guards/isRecord.js'
+import { nodeName, parentKey } from '../../utils/paths/index.js'
 import type { Rule } from '../types.js'
 
-type OrderedSection = { section: ParsedSection; order: number }
+type OrderedNode = { ref: NodeRef; path: string; order: number }
 
-const withOrder = (section: ParsedSection): OrderedSection[] =>
-  isRecord(section.meta?.value) && Number.isInteger(section.meta.value.order)
-    ? [{ section, order: section.meta.value.order as number }]
+const withOrder = ({ ref, path, meta }: ParsedPage | ParsedFolder): OrderedNode[] =>
+  isRecord(meta?.value) && Number.isInteger(meta.value.order)
+    ? [{ ref, path: meta.path ?? path, order: meta.value.order as number }]
     : []
 
-const orderKey = ({ section, order }: OrderedSection): string =>
-  `${section.ref.cookbook}/${section.ref.guide}/${order}`
+const orderKey = ({ ref, order }: OrderedNode): string => `${parentKey(ref)}/${order}`
 
-const toError = (group: OrderedSection[]): ContentError => ({
-  path: group[0].section.meta?.path ?? group[0].section.path,
+const toError = (group: OrderedNode[]): ContentError => ({
+  path: group[0].path,
   rule: 'duplicate-order',
-  message: `order ${group[0].order} is shared by ${group.map(({ section }) => section.ref.section).join(', ')}`
+  message: `order ${group[0].order} is shared by ${group.map(({ ref }) => nodeName(ref)).join(', ')}`
 })
 
 export const duplicateOrderRule: Rule = (repo) =>
-  duplicatesBy(repo.sections.flatMap(withOrder), orderKey).map(toError)
+  duplicatesBy([...repo.folders, ...repo.pages].flatMap(withOrder), orderKey).map(toError)

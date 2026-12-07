@@ -1,4 +1,6 @@
-export { parseSectionPath } from './parseSectionPath.js'
+export { parseNodePath } from './parseNodePath.js'
 export { siblingMetaPath } from './siblingMetaPath.js'
 export { cookbookOfPath } from './cookbookOfPath.js'
-export { cookbookHref, guideHref, sectionHref } from './hrefs.js'
+export { cookbookHref, nodeHref } from './hrefs.js'
+export { ancestorRefs, nodeDir, nodeKey, nodeName, parentKey } from './nodeKey.js'
+export { maxDepth } from './maxDepth.js'

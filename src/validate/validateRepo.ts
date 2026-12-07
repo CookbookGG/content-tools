@@ -15,11 +15,16 @@ const toValidRepo = (repo: ParsedRepo): ValidRepo => ({
     path,
     meta: value as ValidRepo['cookbooks'][number]['meta']
   })),
-  sections: repo.sections.map(({ ref, path, body, meta }) => ({
+  folders: repo.folders.map(({ ref, path, meta }) => ({
+    ref,
+    path,
+    meta: (meta?.value ?? {}) as ValidRepo['folders'][number]['meta']
+  })),
+  pages: repo.pages.map(({ ref, path, body, meta }) => ({
     ref,
     path,
     body,
-    meta: (meta?.value ?? {}) as ValidRepo['sections'][number]['meta']
+    meta: (meta?.value ?? {}) as ValidRepo['pages'][number]['meta']
   })),
   redirects: (repo.redirects?.value ?? []) as Redirects
 })

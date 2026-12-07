@@ -1,4 +1,4 @@
-import { guideHref, sectionHref } from '../../../src/utils/paths/index.js'
+import { legacyGuideHref as guideHref, legacySectionHref as sectionHref } from './legacyRef.js'
 import { uniqueBy } from '../../../src/utils/arrays/index.js'
 import type { Redirect, Rename } from './types.js'
 

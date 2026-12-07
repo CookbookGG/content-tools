@@ -13,6 +13,7 @@ const checkAgainst = (validate: ValidateFunction, path: string, value: unknown):
 
 export const schemaRule: Rule = (repo, v) => [
   ...repo.cookbooks.flatMap(({ path, value }) => checkAgainst(v.cookbook, path, value)),
-  ...repo.sections.flatMap(({ meta }) => (meta ? checkAgainst(v.item, meta.path, meta.value) : [])),
+  ...repo.pages.flatMap(({ meta }) => (meta ? checkAgainst(v.item, meta.path, meta.value) : [])),
+  ...repo.folders.flatMap(({ meta }) => (meta ? checkAgainst(v.folder, meta.path, meta.value) : [])),
   ...(repo.redirects ? checkAgainst(v.redirects, repo.redirects.path, repo.redirects.value) : [])
 ]
