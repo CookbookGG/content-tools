@@ -1,5 +1,6 @@
 import type { Rule } from '../types.js'
 import { cookbookYamlPresentRule } from './cookbookYamlPresent.js'
+import { discordMarkupRule } from './discordMarkup.js'
 import { duplicateOrderRule } from './duplicateOrder.js'
 import { duplicatePostRule } from './duplicatePost.js'
 import { maxDepthRule } from './maxDepth.js'
@@ -26,6 +27,7 @@ export const rules: Rule[] = [
   duplicateOrderRule,
   redirectsRule,
   mediaDirectiveRule,
+  discordMarkupRule,
   postCookbookRule,
   postAuthorRule,
   postDateRule,
