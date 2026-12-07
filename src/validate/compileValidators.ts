@@ -1,0 +1,19 @@
+import { Ajv } from 'ajv'
+import addFormats from 'ajv-formats'
+import { cookbookSchema, itemSchema, redirectsSchema } from '../schemas/index.js'
+import type { Validators } from './types.js'
+
+const createAjv = (): Ajv => {
+  const ajv = new Ajv({ allErrors: true, strict: false })
+  addFormats.default(ajv)
+  return ajv
+}
+
+export const compileValidators = (): Validators => {
+  const ajv = createAjv()
+  return {
+    cookbook: ajv.compile(cookbookSchema as object),
+    item: ajv.compile(itemSchema as object),
+    redirects: ajv.compile(redirectsSchema as object)
+  } as Validators
+}
