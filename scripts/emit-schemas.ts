@@ -1,6 +1,13 @@
 import { writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import { cookbookSchema, folderSchema, itemSchema, redirectsSchema } from '../src/schemas/index.js'
+import {
+  authorsSchema,
+  cookbookSchema,
+  folderSchema,
+  itemSchema,
+  postSchema,
+  redirectsSchema
+} from '../src/schemas/index.js'
 
 type NamedSchema = { name: string; schema: object }
 
@@ -10,7 +17,9 @@ const collectSchemas = (): NamedSchema[] => [
   { name: 'cookbook', schema: cookbookSchema },
   { name: 'folder', schema: folderSchema },
   { name: 'item', schema: itemSchema },
-  { name: 'redirects', schema: redirectsSchema }
+  { name: 'redirects', schema: redirectsSchema },
+  { name: 'post', schema: postSchema },
+  { name: 'authors', schema: authorsSchema }
 ]
 
 const serialize = ({ name, schema }: NamedSchema) => ({
