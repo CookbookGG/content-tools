@@ -4,6 +4,7 @@ import {
   authorsSchema,
   cookbookSchema,
   folderSchema,
+  glossarySchema,
   pageSchema,
   postSchema,
   redirectsSchema
@@ -24,6 +25,7 @@ export const compileValidators = (): Validators => {
     page: ajv.compile(pageSchema as object),
     redirects: ajv.compile(redirectsSchema as object),
     post: ajv.compile(postSchema as object),
-    authors: ajv.compile(authorsSchema as object)
+    authors: ajv.compile(authorsSchema as object),
+    glossary: ajv.compile(glossarySchema as object)
   } as Validators
 }

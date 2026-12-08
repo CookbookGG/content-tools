@@ -3,6 +3,8 @@ import { isPostsPath, parseNodePath, parsePostPath } from '../utils/paths/index.
 
 const cookbookYamlPattern = /^cookbooks\/([^/]+)\/cookbook\.yaml$/
 
+const glossaryYamlPattern = /^cookbooks\/([^/]+)\/glossary\.yaml$/
+
 const classifyNode = (path: string): FileKind => {
   const ref = parseNodePath(path)
   if (ref === null) return { kind: 'unknown' }
@@ -19,5 +21,7 @@ export const classifyFile = (path: string): FileKind => {
   if (path === 'authors.yaml') return { kind: 'authors' }
   if (isPostsPath(path)) return classifyPost(path)
   const cookbook = cookbookYamlPattern.exec(path)?.[1]
-  return cookbook === undefined ? classifyNode(path) : { kind: 'cookbook-yaml', cookbook }
+  if (cookbook !== undefined) return { kind: 'cookbook-yaml', cookbook }
+  const glossary = glossaryYamlPattern.exec(path)?.[1]
+  return glossary === undefined ? classifyNode(path) : { kind: 'glossary-yaml', cookbook: glossary }
 }

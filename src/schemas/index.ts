@@ -1,6 +1,7 @@
 export { authorsSchema } from './authors.js'
 export { cookbookSchema } from './cookbook.js'
 export { folderSchema } from './folder.js'
+export { glossarySchema } from './glossary.js'
 export { pageSchema } from './page.js'
 export { postSchema } from './post.js'
 export { redirectsSchema } from './redirects.js'
