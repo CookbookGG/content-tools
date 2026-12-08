@@ -1,4 +1,4 @@
-import type { Authors, CookbookMeta, FolderMeta, PostMeta, Redirects, SectionMeta } from './types.js'
+import type { Authors, CookbookMeta, FolderMeta, GlossaryMeta, PostMeta, Redirects, SectionMeta } from './types.js'
 
 export type RawFile = { path: string; text: string }
 
@@ -8,6 +8,7 @@ export type NodeRef = { cookbook: string; path: string[] }
 
 export type FileKind =
   | { kind: 'cookbook-yaml'; cookbook: string }
+  | { kind: 'glossary-yaml'; cookbook: string }
   | { kind: 'page-md'; ref: NodeRef }
   | { kind: 'meta-yaml'; ref: NodeRef }
   | { kind: 'redirects' }
@@ -18,6 +19,8 @@ export type FileKind =
 export type ParsedYaml = { path: string; value: unknown }
 
 export type ParsedCookbook = ParsedYaml & { slug: string }
+
+export type ParsedGlossary = ParsedYaml & { cookbook: string }
 
 export type ParsedPage = {
   ref: NodeRef
@@ -49,6 +52,7 @@ export type ParsedRepo = {
   cookbookSlugs: string[]
   yamlPaths: string[]
   cookbooks: ParsedCookbook[]
+  glossaries: ParsedGlossary[]
   folders: ParsedFolder[]
   pages: ParsedPage[]
   posts: ParsedPost[]
@@ -60,6 +64,8 @@ export type ParsedRepo = {
 }
 
 export type ValidCookbook = { slug: string; path: string; meta: CookbookMeta }
+
+export type ValidGlossary = { cookbook: string; path: string; meta: GlossaryMeta }
 
 export type ValidFolder = { ref: NodeRef; path: string; meta: FolderMeta }
 
@@ -80,6 +86,7 @@ export type ValidPost = {
 
 export type ValidRepo = {
   cookbooks: ValidCookbook[]
+  glossaries: ValidGlossary[]
   folders: ValidFolder[]
   pages: ValidPage[]
   posts: ValidPost[]

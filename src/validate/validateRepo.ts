@@ -15,6 +15,11 @@ const toValidRepo = (repo: ParsedRepo): ValidRepo => ({
     path,
     meta: value as ValidRepo['cookbooks'][number]['meta']
   })),
+  glossaries: repo.glossaries.map(({ cookbook, path, value }) => ({
+    cookbook,
+    path,
+    meta: value as ValidRepo['glossaries'][number]['meta']
+  })),
   folders: repo.folders.map(({ ref, path, meta }) => ({
     ref,
     path,
