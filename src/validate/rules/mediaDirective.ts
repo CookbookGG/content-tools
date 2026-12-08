@@ -3,11 +3,10 @@ import { findDirectiveLines } from '../../utils/markdown/index.js'
 import type { FoundDirective } from '../../utils/markdown/index.js'
 import type { Rule } from '../types.js'
 
-const adviceFor = (kind: string): string =>
-  kind === 'tweet' ? 'delete the line' : 'put the URL on its own line (images as ![](url))'
+const advice = 'put the URL on its own line (images as ![](url))'
 
 const messageFor = ({ line, directive }: FoundDirective): string =>
-  `line ${line}: custom directive "${directive.kinds[0]}:"; ${adviceFor(directive.kinds[0])}`
+  `line ${line}: custom directive "${directive.kinds[0]}:"; ${advice}`
 
 type Bodied = { path: string; body: string }
 

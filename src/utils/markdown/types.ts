@@ -1,6 +1,6 @@
 export type LineContext = 'text' | 'fenced-code' | 'indented-code' | 'html-comment'
 
-export type DirectiveKind = 'gif' | 'vid' | 'tweet'
+export type DirectiveKind = 'gif' | 'vid'
 
 export type DirectiveLine = {
   quote: string

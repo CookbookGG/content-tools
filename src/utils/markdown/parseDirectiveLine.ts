@@ -1,7 +1,7 @@
 import type { DirectiveKind, DirectiveLine } from './types.js'
 
-const DIRECTIVE_LINE = /^ {0,3}((?:>\s?)*)\s*[:@]?((?:(?:gif|vid|tweet)\s*:\s*)+)(.*)$/i
-const KIND = /(gif|vid|tweet)/gi
+const DIRECTIVE_LINE = /^ {0,3}((?:>\s?)*)\s*[:@]?((?:(?:gif|vid)\s*:\s*)+)(.*)$/i
+const KIND = /(gif|vid)/gi
 const HTTP_URL = /^https?:\/\//i
 
 const toKinds = (prefix: string): DirectiveKind[] =>
