@@ -17,11 +17,6 @@
     "build": "tsc -p .",
     "typecheck": "tsc -p tsconfig.scripts.json",
     "emit-schemas": "tsx scripts/emit-schemas.ts",
-    "import-from-api": "tsx scripts/import-from-api.ts",
-    "slug-cleanup": "tsx scripts/slug-cleanup.ts",
-    "migrate-media": "tsx scripts/migrate-media-directives.ts",
-    "media-parity": "tsx scripts/media-parity.ts",
-    "import-posts": "tsx scripts/import-posts.ts",
     "prepare": "tsc -p ."
   },
   "engines": {
