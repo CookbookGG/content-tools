@@ -3,6 +3,7 @@ import { cookbookYamlPresentRule } from './cookbookYamlPresent.js'
 import { discordMarkupRule } from './discordMarkup.js'
 import { duplicateOrderRule } from './duplicateOrder.js'
 import { duplicatePostRule } from './duplicatePost.js'
+import { legacyItemYamlRule } from './legacyItemYaml.js'
 import { maxDepthRule } from './maxDepth.js'
 import { mediaDirectiveRule } from './mediaDirective.js'
 import { missingGuidesRule } from './missingGuides.js'
@@ -23,6 +24,7 @@ export const rules: Rule[] = [
   maxDepthRule,
   nameCollisionRule,
   orphanYamlRule,
+  legacyItemYamlRule,
   missingGuidesRule,
   duplicateOrderRule,
   redirectsRule,

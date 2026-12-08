@@ -5,7 +5,7 @@ import type { Authors, CookbookMeta, FolderMeta, PostMeta, Redirects, SectionMet
 export type Validators = {
   cookbook: ValidateFunction<CookbookMeta>
   folder: ValidateFunction<FolderMeta>
-  item: ValidateFunction<SectionMeta>
+  page: ValidateFunction<SectionMeta>
   redirects: ValidateFunction<Redirects>
   post: ValidateFunction<PostMeta>
   authors: ValidateFunction<Authors>

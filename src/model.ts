@@ -43,6 +43,8 @@ export type ParsedPost = {
 
 export type OrphanYaml = { path: string; ref: NodeRef }
 
+export type LegacyItemYaml = { path: string; ref: NodeRef }
+
 export type ParsedRepo = {
   cookbookSlugs: string[]
   yamlPaths: string[]
@@ -52,6 +54,7 @@ export type ParsedRepo = {
   posts: ParsedPost[]
   authors?: ParsedYaml
   orphanYamls: OrphanYaml[]
+  legacyItemYamls: LegacyItemYaml[]
   redirects?: ParsedYaml
   errors: ContentError[]
 }

@@ -1,8 +1,8 @@
 import type { JSONSchema } from 'json-schema-to-ts'
 
-export const itemSchema = {
+export const pageSchema = {
   $schema: 'http://json-schema.org/draft-07/schema#',
-  title: 'Section',
+  title: 'Page',
   type: 'object',
   properties: {
     title: { type: 'string', minLength: 1 },

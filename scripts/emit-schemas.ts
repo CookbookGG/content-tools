@@ -4,7 +4,7 @@ import {
   authorsSchema,
   cookbookSchema,
   folderSchema,
-  itemSchema,
+  pageSchema,
   postSchema,
   redirectsSchema
 } from '../src/schemas/index.js'
@@ -16,7 +16,7 @@ const schemasDir = join(import.meta.dirname, '..', 'schemas')
 const collectSchemas = (): NamedSchema[] => [
   { name: 'cookbook', schema: cookbookSchema },
   { name: 'folder', schema: folderSchema },
-  { name: 'item', schema: itemSchema },
+  { name: 'page', schema: pageSchema },
   { name: 'redirects', schema: redirectsSchema },
   { name: 'post', schema: postSchema },
   { name: 'authors', schema: authorsSchema }
