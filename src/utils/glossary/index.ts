@@ -1,0 +1,5 @@
+export { foldForm } from './foldForm.js'
+export { glossaryHref } from './glossaryHref.js'
+export { pluralsOf } from './pluralsOf.js'
+export { surfaceForms } from './surfaceForms.js'
+export { termSlug } from './termSlug.js'
