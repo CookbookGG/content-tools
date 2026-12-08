@@ -1,7 +1,7 @@
 import type { ParsedRepo } from '../../model.js'
 import { duplicatesBy } from '../../utils/arrays/index.js'
 import { isRecord } from '../../utils/guards/isRecord.js'
-import { cookbookHref, nodeHref } from '../../utils/paths/index.js'
+import { knownTargets, nodeHref } from '../../utils/paths/index.js'
 import type { Rule } from '../types.js'
 
 type Pair = { from: string; to: string }
@@ -14,13 +14,6 @@ const readPairs = (value: unknown): Pair[] =>
           : []
       )
     : []
-
-const knownTargets = (repo: ParsedRepo): Set<string> =>
-  new Set([
-    ...repo.cookbookSlugs.map(cookbookHref),
-    ...repo.folders.map(({ ref }) => nodeHref(ref)),
-    ...repo.pages.map(({ ref }) => nodeHref(ref))
-  ])
 
 const livePages = (repo: ParsedRepo): Set<string> =>
   new Set(repo.pages.map(({ ref }) => nodeHref(ref)))

@@ -5,3 +5,4 @@ export { ancestorRefs, nodeDir, nodeKey, nodeName, parentKey } from './nodeKey.j
 export { maxDepth } from './maxDepth.js'
 export { parsePostPath, type PostPath } from './parsePostPath.js'
 export { isPostsPath } from './isPostsPath.js'
+export { knownTargets } from './knownTargets.js'
