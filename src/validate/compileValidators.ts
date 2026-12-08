@@ -1,6 +1,13 @@
 import { Ajv } from 'ajv'
 import addFormats from 'ajv-formats'
-import { cookbookSchema, itemSchema, redirectsSchema } from '../schemas/index.js'
+import {
+  authorsSchema,
+  cookbookSchema,
+  folderSchema,
+  pageSchema,
+  postSchema,
+  redirectsSchema
+} from '../schemas/index.js'
 import type { Validators } from './types.js'
 
 const createAjv = (): Ajv => {
@@ -13,7 +20,10 @@ export const compileValidators = (): Validators => {
   const ajv = createAjv()
   return {
     cookbook: ajv.compile(cookbookSchema as object),
-    item: ajv.compile(itemSchema as object),
-    redirects: ajv.compile(redirectsSchema as object)
+    folder: ajv.compile(folderSchema as object),
+    page: ajv.compile(pageSchema as object),
+    redirects: ajv.compile(redirectsSchema as object),
+    post: ajv.compile(postSchema as object),
+    authors: ajv.compile(authorsSchema as object)
   } as Validators
 }

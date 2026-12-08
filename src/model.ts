@@ -1,56 +1,89 @@
-import type { CookbookMeta, Redirects, SectionMeta } from './types.js'
+import type { Authors, CookbookMeta, FolderMeta, PostMeta, Redirects, SectionMeta } from './types.js'
 
 export type RawFile = { path: string; text: string }
 
 export type ContentError = { path: string; rule: string; message: string }
 
-export type SectionRef = { cookbook: string; guide: string; section: string }
-
-export type GuideRef = { cookbook: string; guide: string }
+export type NodeRef = { cookbook: string; path: string[] }
 
 export type FileKind =
   | { kind: 'cookbook-yaml'; cookbook: string }
-  | { kind: 'section-md'; ref: SectionRef }
-  | { kind: 'section-yaml'; ref: SectionRef }
+  | { kind: 'page-md'; ref: NodeRef }
+  | { kind: 'meta-yaml'; ref: NodeRef }
   | { kind: 'redirects' }
+  | { kind: 'post-md'; cookbook: string; slug: string; day: string }
+  | { kind: 'authors' }
   | { kind: 'unknown' }
 
 export type ParsedYaml = { path: string; value: unknown }
 
 export type ParsedCookbook = ParsedYaml & { slug: string }
 
-export type ParsedSection = {
-  ref: SectionRef
+export type ParsedPage = {
+  ref: NodeRef
   path: string
   body: string
   meta?: ParsedYaml
 }
 
-export type OrphanYaml = { path: string; ref: SectionRef }
+export type ParsedFolder = {
+  ref: NodeRef
+  path: string
+  meta?: ParsedYaml
+}
+
+export type ParsedPost = {
+  cookbook: string
+  slug: string
+  day: string
+  path: string
+  body: string
+  meta?: ParsedYaml
+}
+
+export type OrphanYaml = { path: string; ref: NodeRef }
+
+export type LegacyItemYaml = { path: string; ref: NodeRef }
 
 export type ParsedRepo = {
   cookbookSlugs: string[]
   yamlPaths: string[]
   cookbooks: ParsedCookbook[]
-  guides: GuideRef[]
-  sections: ParsedSection[]
+  folders: ParsedFolder[]
+  pages: ParsedPage[]
+  posts: ParsedPost[]
+  authors?: ParsedYaml
   orphanYamls: OrphanYaml[]
+  legacyItemYamls: LegacyItemYaml[]
   redirects?: ParsedYaml
   errors: ContentError[]
 }
 
 export type ValidCookbook = { slug: string; path: string; meta: CookbookMeta }
 
-export type ValidSection = {
-  ref: SectionRef
+export type ValidFolder = { ref: NodeRef; path: string; meta: FolderMeta }
+
+export type ValidPage = {
+  ref: NodeRef
   path: string
   body: string
   meta: SectionMeta
 }
 
+export type ValidPost = {
+  cookbook: string
+  slug: string
+  path: string
+  body: string
+  meta: PostMeta
+}
+
 export type ValidRepo = {
   cookbooks: ValidCookbook[]
-  sections: ValidSection[]
+  folders: ValidFolder[]
+  pages: ValidPage[]
+  posts: ValidPost[]
+  authors: Authors
   redirects: Redirects
 }
 

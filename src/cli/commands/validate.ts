@@ -6,7 +6,7 @@ import { formatErrors } from '../../validate/formatErrors.js'
 import { validateRepo } from '../../validate/validateRepo.js'
 
 const summarize = (result: ValidationResult & { ok: true }): string =>
-  `content valid: ${result.repo.cookbooks.length} cookbooks, ${result.repo.sections.length} sections`
+  `content valid: ${result.repo.cookbooks.length} cookbooks, ${result.repo.pages.length} pages, ${result.repo.folders.length} folders, ${result.repo.posts.length} posts`
 
 const printReport = (result: ValidationResult): void =>
   result.ok ? console.log(summarize(result)) : console.error(formatErrors(result.errors))

@@ -1,15 +1,12 @@
-import type { GuideRef, ParsedCookbook, ParsedRepo, RawFile } from '../model.js'
-import { unique, uniqueBy } from '../utils/arrays/index.js'
+import type { ParsedCookbook, ParsedRepo, RawFile } from '../model.js'
+import { unique } from '../utils/arrays/index.js'
 import { cookbookOfPath } from '../utils/paths/index.js'
 import { classifyAll, type ClassifiedFile } from './classifyAll.js'
 import { collectParseErrors } from './collectParseErrors.js'
-import { pairSectionsWithMeta } from './pairSectionsWithMeta.js'
+import { pairNodesWithMeta } from './pairNodesWithMeta.js'
+import { parsePages } from './parsePages.js'
+import { parsePosts } from './parsePosts.js'
 import { parseYamlFiles } from './parseYamlFiles.js'
-
-const guideRefOf = ({ kind }: ClassifiedFile): GuideRef[] =>
-  kind.kind === 'section-md' || kind.kind === 'section-yaml'
-    ? [{ cookbook: kind.ref.cookbook, guide: kind.ref.guide }]
-    : []
 
 const cookbookEntries = (
   classified: readonly ClassifiedFile[],
@@ -23,15 +20,20 @@ const cookbookEntries = (
 export const parseRepo = (files: RawFile[]): ParsedRepo => {
   const classified = classifyAll(files)
   const { parsed, errors: yamlErrors } = parseYamlFiles(classified)
-  const { sections, orphanYamls } = pairSectionsWithMeta(classified, parsed)
+  const { folders, orphanYamls, legacyItemYamls } = pairNodesWithMeta(classified, parsed)
+  const { pages, errors: pageErrors } = parsePages(classified)
+  const { posts, errors: postErrors } = parsePosts(classified)
   return {
     cookbookSlugs: unique(files.flatMap(({ path }) => cookbookOfPath(path) ?? [])),
     yamlPaths: files.map(({ path }) => path).filter((path) => path.endsWith('.yaml')),
     cookbooks: cookbookEntries(classified, parsed),
-    guides: uniqueBy(classified.flatMap(guideRefOf), ({ cookbook, guide }) => `${cookbook}/${guide}`),
-    sections,
+    folders,
+    pages,
+    posts,
+    authors: parsed.get('authors.yaml'),
     orphanYamls,
+    legacyItemYamls,
     redirects: parsed.get('redirects.yaml'),
-    errors: collectParseErrors(classified, yamlErrors)
+    errors: collectParseErrors(classified, [...yamlErrors, ...pageErrors, ...postErrors])
   }
 }

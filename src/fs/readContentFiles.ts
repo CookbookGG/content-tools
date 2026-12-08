@@ -4,7 +4,11 @@ import type { RawFile } from '../model.js'
 
 const redirectsPath = 'redirects.yaml'
 
+const authorsPath = 'authors.yaml'
+
 const isContentPath = (rel: string): boolean => rel.endsWith('.md') || rel.endsWith('.yaml')
+
+const isMarkdownPath = (rel: string): boolean => rel.endsWith('.md')
 
 const listRelativeFiles = async (root: string, rel: string): Promise<string[]> => {
   const entries = await readdir(join(root, rel), { withFileTypes: true }).catch(() => [])
@@ -30,6 +34,9 @@ const byPath = (a: RawFile, b: RawFile): number => a.path.localeCompare(b.path)
 export const readContentFiles = async (root: string): Promise<RawFile[]> => {
   const cookbookPaths = (await listRelativeFiles(root, 'cookbooks')).filter(isContentPath)
   const cookbookFiles = await Promise.all(cookbookPaths.map((path) => readRawFile(root, path)))
+  const postPaths = (await listRelativeFiles(root, 'posts')).filter(isMarkdownPath)
+  const postFiles = await Promise.all(postPaths.map((path) => readRawFile(root, path)))
   const redirectsFiles = await readOptionalFile(root, redirectsPath)
-  return [...cookbookFiles, ...redirectsFiles].sort(byPath)
+  const authorsFiles = await readOptionalFile(root, authorsPath)
+  return [...cookbookFiles, ...postFiles, ...redirectsFiles, ...authorsFiles].sort(byPath)
 }

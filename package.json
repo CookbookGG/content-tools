@@ -1,6 +1,6 @@
 {
   "name": "@cookbookgg/content-tools",
-  "version": "1.0.0",
+  "version": "1.3.0",
   "private": false,
   "type": "module",
   "bin": {
@@ -17,8 +17,6 @@
     "build": "tsc -p .",
     "typecheck": "tsc -p tsconfig.scripts.json",
     "emit-schemas": "tsx scripts/emit-schemas.ts",
-    "import-from-api": "tsx scripts/import-from-api.ts",
-    "slug-cleanup": "tsx scripts/slug-cleanup.ts",
     "prepare": "tsc -p ."
   },
   "engines": {
