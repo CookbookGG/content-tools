@@ -3,6 +3,7 @@ import type {
   authorsSchema,
   cookbookSchema,
   folderSchema,
+  glossarySchema,
   pageSchema,
   postSchema,
   redirectsSchema
@@ -14,3 +15,5 @@ export type FolderMeta = FromSchema<typeof folderSchema>
 export type Redirects = FromSchema<typeof redirectsSchema>
 export type PostMeta = FromSchema<typeof postSchema>
 export type Authors = FromSchema<typeof authorsSchema>
+export type GlossaryMeta = FromSchema<typeof glossarySchema>
+export type GlossaryEntry = GlossaryMeta['terms'][number]

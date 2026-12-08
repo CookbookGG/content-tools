@@ -27,6 +27,9 @@
     },
     "draft": {
       "type": "boolean"
+    },
+    "glossaryLinks": {
+      "type": "boolean"
     }
   },
   "additionalProperties": false

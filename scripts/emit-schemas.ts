@@ -4,6 +4,7 @@ import {
   authorsSchema,
   cookbookSchema,
   folderSchema,
+  glossarySchema,
   pageSchema,
   postSchema,
   redirectsSchema
@@ -19,7 +20,8 @@ const collectSchemas = (): NamedSchema[] => [
   { name: 'page', schema: pageSchema },
   { name: 'redirects', schema: redirectsSchema },
   { name: 'post', schema: postSchema },
-  { name: 'authors', schema: authorsSchema }
+  { name: 'authors', schema: authorsSchema },
+  { name: 'glossary', schema: glossarySchema }
 ]
 
 const serialize = ({ name, schema }: NamedSchema) => ({

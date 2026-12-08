@@ -15,7 +15,8 @@ export const postSchema = {
       maxItems: 12,
       default: []
     },
-    draft: { type: 'boolean' }
+    draft: { type: 'boolean' },
+    glossaryLinks: { type: 'boolean' }
   },
   required: ['date', 'author'],
   additionalProperties: false

@@ -10,7 +10,8 @@ export const pageSchema = {
     description: { type: 'string', maxLength: 160 },
     authors: { type: 'array', items: { type: 'string', minLength: 1 } },
     updated: { type: 'string', format: 'date' },
-    draft: { type: 'boolean' }
+    draft: { type: 'boolean' },
+    glossaryLinks: { type: 'boolean' }
   },
   additionalProperties: false
 } as const satisfies JSONSchema

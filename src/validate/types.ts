@@ -1,6 +1,6 @@
 import type { ValidateFunction } from 'ajv'
 import type { ContentError, ParsedRepo } from '../model.js'
-import type { Authors, CookbookMeta, FolderMeta, PostMeta, Redirects, SectionMeta } from '../types.js'
+import type { Authors, CookbookMeta, FolderMeta, GlossaryMeta, PostMeta, Redirects, SectionMeta } from '../types.js'
 
 export type Validators = {
   cookbook: ValidateFunction<CookbookMeta>
@@ -9,6 +9,7 @@ export type Validators = {
   redirects: ValidateFunction<Redirects>
   post: ValidateFunction<PostMeta>
   authors: ValidateFunction<Authors>
+  glossary: ValidateFunction<GlossaryMeta>
 }
 
 export type Rule = (repo: ParsedRepo, v: Validators) => ContentError[]
