@@ -16,6 +16,7 @@ export const postSchema = {
       default: []
     },
     draft: { type: 'boolean' },
+    source: { type: 'string', maxLength: 120, pattern: '\\S' },
     glossaryLinks: { type: 'boolean' }
   },
   required: ['date', 'author'],
