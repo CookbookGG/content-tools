@@ -6,7 +6,8 @@ import type {
   glossarySchema,
   pageSchema,
   postSchema,
-  redirectsSchema
+  redirectsSchema,
+  resourcesSchema
 } from './schemas/index.js'
 
 export type CookbookMeta = FromSchema<typeof cookbookSchema>
@@ -17,3 +18,5 @@ export type PostMeta = FromSchema<typeof postSchema>
 export type Authors = FromSchema<typeof authorsSchema>
 export type GlossaryMeta = FromSchema<typeof glossarySchema>
 export type GlossaryEntry = GlossaryMeta['terms'][number]
+export type ResourcesMeta = FromSchema<typeof resourcesSchema>
+export type ResourceEntry = ResourcesMeta['resources'][number]

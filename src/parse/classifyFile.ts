@@ -5,6 +5,8 @@ const cookbookYamlPattern = /^cookbooks\/([^/]+)\/cookbook\.yaml$/
 
 const glossaryYamlPattern = /^cookbooks\/([^/]+)\/glossary\.yaml$/
 
+const resourcesYamlPattern = /^cookbooks\/([^/]+)\/resources\.yaml$/
+
 const classifyNode = (path: string): FileKind => {
   const ref = parseNodePath(path)
   if (ref === null) return { kind: 'unknown' }
@@ -23,5 +25,7 @@ export const classifyFile = (path: string): FileKind => {
   const cookbook = cookbookYamlPattern.exec(path)?.[1]
   if (cookbook !== undefined) return { kind: 'cookbook-yaml', cookbook }
   const glossary = glossaryYamlPattern.exec(path)?.[1]
-  return glossary === undefined ? classifyNode(path) : { kind: 'glossary-yaml', cookbook: glossary }
+  if (glossary !== undefined) return { kind: 'glossary-yaml', cookbook: glossary }
+  const resources = resourcesYamlPattern.exec(path)?.[1]
+  return resources === undefined ? classifyNode(path) : { kind: 'resources-yaml', cookbook: resources }
 }

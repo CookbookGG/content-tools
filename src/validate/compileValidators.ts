@@ -7,7 +7,8 @@ import {
   glossarySchema,
   pageSchema,
   postSchema,
-  redirectsSchema
+  redirectsSchema,
+  resourcesSchema
 } from '../schemas/index.js'
 import type { Validators } from './types.js'
 
@@ -26,6 +27,7 @@ export const compileValidators = (): Validators => {
     redirects: ajv.compile(redirectsSchema as object),
     post: ajv.compile(postSchema as object),
     authors: ajv.compile(authorsSchema as object),
-    glossary: ajv.compile(glossarySchema as object)
+    glossary: ajv.compile(glossarySchema as object),
+    resources: ajv.compile(resourcesSchema as object)
   } as Validators
 }

@@ -18,6 +18,7 @@ import { postBodyRule } from './postBody.js'
 import { postCookbookRule } from './postCookbook.js'
 import { postDateRule } from './postDate.js'
 import { redirectsRule } from './redirects.js'
+import { resourceUrlsRule } from './resourceUrls.js'
 import { schemaRule } from './schema.js'
 import { slugFormatRule } from './slugFormat.js'
 
@@ -36,6 +37,7 @@ export const rules: Rule[] = [
   glossarySlugsRule,
   glossaryDefinitionRule,
   glossaryLinksRule,
+  resourceUrlsRule,
   mediaDirectiveRule,
   discordMarkupRule,
   postCookbookRule,

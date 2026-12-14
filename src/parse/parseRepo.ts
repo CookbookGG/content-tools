@@ -1,4 +1,4 @@
-import type { ParsedCookbook, ParsedGlossary, ParsedRepo, RawFile } from '../model.js'
+import type { ParsedCookbook, ParsedGlossary, ParsedRepo, ParsedResources, RawFile } from '../model.js'
 import { unique } from '../utils/arrays/index.js'
 import { cookbookOfPath } from '../utils/paths/index.js'
 import { classifyAll, type ClassifiedFile } from './classifyAll.js'
@@ -26,6 +26,15 @@ const glossaryEntries = (
     return kind.kind === 'glossary-yaml' && yaml ? [{ ...yaml, cookbook: kind.cookbook }] : []
   })
 
+const resourcesEntries = (
+  classified: readonly ClassifiedFile[],
+  parsed: ReturnType<typeof parseYamlFiles>['parsed']
+): ParsedResources[] =>
+  classified.flatMap(({ file, kind }) => {
+    const yaml = parsed.get(file.path)
+    return kind.kind === 'resources-yaml' && yaml ? [{ ...yaml, cookbook: kind.cookbook }] : []
+  })
+
 export const parseRepo = (files: RawFile[]): ParsedRepo => {
   const classified = classifyAll(files)
   const { parsed, errors: yamlErrors } = parseYamlFiles(classified)
@@ -37,6 +46,7 @@ export const parseRepo = (files: RawFile[]): ParsedRepo => {
     yamlPaths: files.map(({ path }) => path).filter((path) => path.endsWith('.yaml')),
     cookbooks: cookbookEntries(classified, parsed),
     glossaries: glossaryEntries(classified, parsed),
+    resources: resourcesEntries(classified, parsed),
     folders,
     pages,
     posts,
