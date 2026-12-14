@@ -7,7 +7,8 @@ import {
   glossarySchema,
   pageSchema,
   postSchema,
-  redirectsSchema
+  redirectsSchema,
+  resourcesSchema
 } from '../src/schemas/index.js'
 
 type NamedSchema = { name: string; schema: object }
@@ -21,7 +22,8 @@ const collectSchemas = (): NamedSchema[] => [
   { name: 'redirects', schema: redirectsSchema },
   { name: 'post', schema: postSchema },
   { name: 'authors', schema: authorsSchema },
-  { name: 'glossary', schema: glossarySchema }
+  { name: 'glossary', schema: glossarySchema },
+  { name: 'resources', schema: resourcesSchema }
 ]
 
 const serialize = ({ name, schema }: NamedSchema) => ({

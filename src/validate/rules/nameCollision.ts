@@ -14,7 +14,8 @@ const reserved = ({ ref, path }: ParsedPage): ContentError[] =>
 
 const reservedRootNames: Readonly<Record<string, string>> = {
   clips: '"clips" is reserved for the posts feed and cannot be a root folder or page',
-  glossary: '"glossary" is reserved for the cookbook glossary and cannot be a root folder or page'
+  glossary: '"glossary" is reserved for the cookbook glossary and cannot be a root folder or page',
+  resources: '"resources" is reserved for the cookbook resources and cannot be a root folder or page'
 }
 
 const reservedRoot = ({ ref }: ParsedFolder | ParsedPage, path: string): ContentError[] =>
